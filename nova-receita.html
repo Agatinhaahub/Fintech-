@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="h-full bg-slate-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orbix - Fintech Solutions | Cadastrar Receita</title>
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome via CDN para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Configuração customizada do Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        orbix: {
+                            dark: '#0B0F19',
+                            navy: '#1E293B',
+                            active: '#5850EC',
+                            green: '#10B981',
+                            red: '#EF4444',
+                            accent: '#6366F1',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="h-full flex overflow-hidden text-slate-800">
+
+    <!-- CHECKBOX HACK PARA MENU MOBILE -->
+    <input type="checkbox" id="sidebar-toggle" class="peer hidden" />
+
+    <!-- BACKDROP MOBILE -->
+    <label for="sidebar-toggle" class="fixed inset-0 bg-slate-900/40 z-40 hidden peer-checked:block lg:peer-checked:hidden cursor-pointer backdrop-blur-sm transition-all duration-300"></label>
+
+    <!-- SIDEBAR / MENU DE NAVEGAÇÃO -->
+    <aside class="fixed inset-y-0 left-0 z-50 w-64 bg-orbix-dark text-slate-400 flex flex-col justify-between transform -translate-x-full transition-transform duration-300 ease-in-out peer-checked:translate-x-0 lg:translate-x-0 lg:static lg:inset-auto h-full shadow-2xl lg:shadow-none border-r border-slate-800">
+        <div class="flex flex-col">
+            <!-- Brand / Logo -->
+            <div class="px-6 py-8 border-b border-slate-800/60 flex items-center justify-between">
+                <div>
+                    <h1 class="text-2xl font-bold text-white tracking-wide">Orbix</h1>
+                    <p class="text-xs text-indigo-400 font-medium tracking-wider mt-0.5">Fintech Solutions</p>
+                </div>
+                <label for="sidebar-toggle" class="lg:hidden text-slate-400 hover:text-white cursor-pointer p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </label>
+            </div>
+
+            <!-- Menu de Navegação -->
+            <nav class="px-4 py-6 space-y-1">
+                <!-- Dashboard -->
+                <a href="index.html" class="sidebar-link flex items-center space-x-3 px-4 py-3 rounded-lg font-medium hover:bg-slate-800/50 hover:text-white">
+                    <i class="fa-solid fa-house text-lg w-5"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <!-- Nova Receita (Ativo) -->
+                <a href="nova-receita.html" class="sidebar-link flex items-center space-x-3 text-white bg-orbix-active px-4 py-3 rounded-lg font-medium shadow-lg shadow-indigo-600/10">
+                    <i class="fa-solid fa-arrow-trend-up text-lg w-5"></i>
+                    <span>Nova Receita</span>
+                </a>
+
+                <!-- Nova Despesa -->
+                <a href="nova-despesa.html" class="sidebar-link flex items-center space-x-3 px-4 py-3 rounded-lg font-medium hover:bg-slate-800/50 hover:text-white">
+                    <i class="fa-solid fa-arrow-trend-down text-lg w-5"></i>
+                    <span>Nova Despesa</span>
+                </a>
+
+                <!-- Transações -->
+                <a href="transacoes.html" class="sidebar-link flex items-center space-x-3 px-4 py-3 rounded-lg font-medium hover:bg-slate-800/50 hover:text-white">
+                    <i class="fa-solid fa-list text-lg w-5"></i>
+                    <span>Transações</span>
+                </a>
+
+                <!-- Transferência -->
+                <a href="transferencia.html" class="sidebar-link flex items-center space-x-3 px-4 py-3 rounded-lg font-medium hover:bg-slate-800/50 hover:text-white">
+                    <i class="fa-solid fa-paper-plane text-lg w-5"></i>
+                    <span>Transferência</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Parte Inferior da Sidebar -->
+        <div class="p-4 border-t border-slate-800/60 space-y-4 bg-slate-950/20">
+            <a href="configuracoes.html" class="sidebar-link flex items-center space-x-3 px-4 py-2.5 rounded-lg font-medium hover:bg-slate-800/50 hover:text-white text-sm">
+                <i class="fa-solid fa-gear text-lg w-5"></i>
+                <span>Configurações</span>
+            </a>
+
+            <div class="flex items-center space-x-3 px-3 py-2 bg-slate-900/60 rounded-xl border border-slate-800/40">
+                <div class="w-9 h-9 rounded-full bg-orbix-active flex items-center justify-center text-white font-bold text-sm shadow-inner shadow-indigo-400/20">
+                    A
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-semibold text-white truncate">Agata Rodrigues</p>
+                    <p class="text-xs text-slate-500 font-medium">Admin</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="flex-1 flex flex-col overflow-y-auto bg-slate-50 focus:outline-none">
+        
+        <!-- HEADER PRINCIPAL -->
+        <header class="bg-white border-b border-slate-200/80 sticky top-0 z-30 px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <label for="sidebar-toggle" class="lg:hidden text-slate-600 hover:text-slate-900 cursor-pointer p-1.5 rounded-lg hover:bg-slate-100 transition-colors">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </label>
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-950">Nova Receita</h2>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <button class="relative p-2 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-full transition-colors">
+                    <i class="fa-regular fa-bell text-lg"></i>
+                    <span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-orbix-red rounded-full ring-2 ring-white"></span>
+                </button>
+                <span class="h-6 w-px bg-slate-200"></span>
+                <div class="flex items-center space-x-3 cursor-pointer group">
+                    <div class="text-right hidden md:block">
+                        <p class="text-sm font-semibold text-slate-900 group-hover:text-orbix-active transition-colors">Agata Rodrigues</p>
+                        <p class="text-xs text-slate-500">Admin</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-orbix-active flex items-center justify-center text-white font-bold text-base shadow-md shadow-indigo-600/20 ring-2 ring-indigo-100 group-hover:ring-indigo-300 transition-all">
+                        A
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- CONTAINER DA ÁREA DE TRABALHO -->
+        <div class="p-6 max-w-3xl w-full mx-auto space-y-6">
+            
+            <!-- FORMULÁRIO DE CADASTRAR RECEITA -->
+            <div class="bg-white rounded-2xl p-8 border border-slate-100 shadow-sm space-y-6">
+                <div>
+                    <h3 class="text-xl font-bold text-slate-900">Cadastrar Receita</h3>
+                    <p class="text-sm text-slate-400 mt-1">Adicione uma nova entrada de receita</p>
+                </div>
+                
+                <form class="space-y-5">
+                    <!-- Campo: Valor -->
+                    <div>
+                        <label for="valor" class="block text-sm font-semibold text-slate-700 mb-1.5">Valor</label>
+                        <div class="relative rounded-lg shadow-sm">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 text-sm font-medium pointer-events-none select-none">R$</span>
+                            <input type="text" id="valor" class="block w-full pl-9 pr-4 py-3 border border-slate-200 rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-colors text-sm" placeholder="0,00" />
+                        </div>
+                    </div>
+
+                    <!-- Campo: Data -->
+                    <div>
+                        <label for="data" class="block text-sm font-semibold text-slate-700 mb-1.5">Data</label>
+                        <div class="relative rounded-lg shadow-sm">
+                            <input type="date" id="data" value="2026-04-29" class="block w-full px-4 py-3 border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-colors text-sm" />
+                        </div>
+                    </div>
+
+                    <!-- Campo: Categoria -->
+                    <div>
+                        <label for="categoria" class="block text-sm font-semibold text-slate-700 mb-1.5">Categoria</label>
+                        <select id="categoria" class="block w-full px-4 py-3 border border-slate-200 rounded-lg text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-colors text-sm">
+                            <option value="" disabled selected>Selecione uma categoria</option>
+                            <option value="salario">Salário</option>
+                            <option value="freelance">Freelance</option>
+                            <option value="investimentos">Investimentos</option>
+                            <option value="outros">Outros</option>
+                        </select>
+                    </div>
+
+                    <!-- Campo: Descrição -->
+                    <div>
+                        <label for="descricao" class="block text-sm font-semibold text-slate-700 mb-1.5">Descrição</label>
+                        <textarea id="descricao" rows="4" class="block w-full px-4 py-3 border border-slate-200 rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-colors text-sm" placeholder="Adicione detalhes sobre esta receita..."></textarea>
+                    </div>
+
+                    <!-- Botões de Ação -->
+                    <div class="flex items-center justify-end space-x-3 pt-4 border-t border-slate-100">
+                        <a href="index.html" class="px-5 py-3 border border-slate-200 rounded-lg text-slate-700 font-semibold hover:bg-slate-50 transition-colors text-sm text-center min-w-[120px]">
+                            Cancelar
+                        </a>
+                        <button type="submit" class="px-5 py-3 bg-orbix-green text-white font-semibold rounded-lg hover:bg-emerald-600 shadow-md shadow-emerald-500/10 transition-all text-sm min-w-[140px] cursor-pointer">
+                            Salvar Receita
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- DICAS DE RECEITA -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm space-y-4">
+                <h4 class="text-sm font-bold text-slate-800 tracking-wide uppercase">Dicas de Receita</h4>
+                <ul class="space-y-2.5 text-sm text-slate-600 list-disc pl-5">
+                    <li>Registre todas as suas fontes de renda para um controle completo</li>
+                    <li>Categorize corretamente para análises mais precisas</li>
+                    <li>Adicione descrições detalhadas para referência futura</li>
+                </ul>
+            </div>
+
+        </div>
+    </main>
+</body>
+</html>

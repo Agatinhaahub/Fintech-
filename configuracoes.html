@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="h-full bg-slate-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orbix - Fintech Solutions | Configurações</title>
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome via CDN para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Configuração customizada do Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        orbix: {
+                            dark: '#0B0F19',
+                            navy: '#1E293B',
+                            active: '#5850EC',
+                            green: '#10B981',
+                            red: '#EF4444',
+                            accent: '#6366F1',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="h-full flex overflow-hidden text-slate-800">
+
+    <!-- CHECKBOX HACK PARA MENU MOBILE -->
+    <input type="checkbox" id="sidebar-toggle" class="peer hidden" />
+
+    <!-- BACKDROP MOBILE -->
+    <label for="sidebar-toggle" class="fixed inset-0 bg-slate-900/40 z-40 hidden peer-checked:block lg:peer-checked:hidden cursor-pointer backdrop-blur-sm transition-all duration-300"></label>
+
+    <!-- SIDEBAR / MENU DE NAVEGAÇÃO -->
+    <aside class="fixed inset-y-0 left-0 z-50 w-64 bg-orbix-dark text-slate-400 flex flex-col justify-between transform -translate-x-full transition-transform duration-300 ease-in-out peer-checked:translate-x-0 lg:translate-x-0 lg:static lg:inset-auto h-full shadow-2xl lg:shadow-none border-r border-slate-800">
+        <div class="flex flex-col">
+            <!-- Brand / Logo -->
+            <div class="px-6 py-8 border-b border-slate-800/60 flex items-center justify-between">
+                <div>
+                    <h1 class="text-2xl font-bold text-white tracking-wide">Orbix</h1>
+                    <p class="text-xs text-indigo-400 font-medium tracking-wider mt-0.5">Fintech Solutions</p>
+                </div>
+                <label for="sidebar-toggle" class="lg:hidden text-slate-400 hover:text-white cursor-pointer p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </label>
+            </div>
+
+            <!-- Menu de Navegação -->
+            <nav class="px-4 py-6 space-y-1">
+                <!-- Dashboard -->
+                <a href="index.html" class="sidebar-link flex items-center space-x-3 px-4 py-3 rounded-lg font-medium hover:bg-slate-800/50 hover:text-white">
+                    <i class="fa-solid fa-house text-lg w-5"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <!-- Nova Receita -->
+                <a href="nova-receita.html" class="sidebar-link flex items-center space-x-3 px-4 py-3 rounded-lg font-medium hover:bg-slate-800/50 hover:text-white">
+                    <i class="fa-solid fa-arrow-trend-up text-lg w-5"></i>
+                    <span>Nova Receita</span>
+                </a>
+
+                <!-- Nova Despesa -->
+                <a href="nova-despesa.html" class="sidebar-link flex items-center space-x-3 px-4 py-3 rounded-lg font-medium hover:bg-slate-800/50 hover:text-white">
+                    <i class="fa-solid fa-arrow-trend-down text-lg w-5"></i>
+                    <span>Nova Despesa</span>
+                </a>
+
+                <!-- Transações -->
+                <a href="transacoes.html" class="sidebar-link flex items-center space-x-3 px-4 py-3 rounded-lg font-medium hover:bg-slate-800/50 hover:text-white">
+                    <i class="fa-solid fa-list text-lg w-5"></i>
+                    <span>Transações</span>
+                </a>
+
+                <!-- Transferência -->
+                <a href="transferencia.html" class="sidebar-link flex items-center space-x-3 px-4 py-3 rounded-lg font-medium hover:bg-slate-800/50 hover:text-white">
+                    <i class="fa-solid fa-paper-plane text-lg w-5"></i>
+                    <span>Transferência</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Parte Inferior da Sidebar -->
+        <div class="p-4 border-t border-slate-800/60 space-y-4 bg-slate-950/20">
+            <!-- Configurações (Ativo) -->
+            <a href="configuracoes.html" class="sidebar-link flex items-center space-x-3 text-white bg-orbix-active px-4 py-3 rounded-lg font-medium shadow-lg shadow-indigo-600/10 text-sm">
+                <i class="fa-solid fa-gear text-lg w-5"></i>
+                <span>Configurações</span>
+            </a>
+
+            <div class="flex items-center space-x-3 px-3 py-2 bg-slate-900/60 rounded-xl border border-slate-800/40">
+                <div class="w-9 h-9 rounded-full bg-orbix-active flex items-center justify-center text-white font-bold text-sm shadow-inner shadow-indigo-400/20">
+                    A
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-semibold text-white truncate">Agata Rodrigues</p>
+                    <p class="text-xs text-slate-500 font-medium">Admin</p>
+                </div>
+            </div>
+        </div>
+    </</aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="flex-1 flex flex-col overflow-y-auto bg-slate-50 focus:outline-none">
+        
+        <!-- HEADER PRINCIPAL -->
+        <header class="bg-white border-b border-slate-200/80 sticky top-0 z-30 px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <label for="sidebar-toggle" class="lg:hidden text-slate-600 hover:text-slate-900 cursor-pointer p-1.5 rounded-lg hover:bg-slate-100 transition-colors">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </label>
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-950">Configurações</h2>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <button class="relative p-2 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-full transition-colors">
+                    <i class="fa-regular fa-bell text-lg"></i>
+                    <span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-orbix-red rounded-full ring-2 ring-white"></span>
+                </button>
+                <span class="h-6 w-px bg-slate-200"></span>
+                <div class="flex items-center space-x-3 cursor-pointer group">
+                    <div class="text-right hidden md:block">
+                        <p class="text-sm font-semibold text-slate-900 group-hover:text-orbix-active transition-colors">Agata Rodrigues</p>
+                        <p class="text-xs text-slate-500">Admin</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-orbix-active flex items-center justify-center text-white font-bold text-base shadow-md shadow-indigo-600/20 ring-2 ring-indigo-100 group-hover:ring-indigo-300 transition-all">
+                        A
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- CONTAINER DA ÁREA DE TRABALHO -->
+        <div class="p-6 max-w-7xl w-full mx-auto">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                <!-- COLUNA ESQUERDA -->
+                <div class="lg:col-span-1 space-y-2">
+                    <a href="#" class="flex items-center space-x-3 px-4 py-3 rounded-xl bg-white border border-indigo-100 text-orbix-active font-semibold shadow-sm">
+                        <i class="fa-regular fa-user text-lg"></i>
+                        <span class="text-sm">Perfil</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-100 hover:text-slate-900 font-semibold transition-colors">
+                        <i class="fa-regular fa-shield-halved text-lg"></i>
+                        <span class="text-sm">Segurança</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-100 hover:text-slate-900 font-semibold transition-colors">
+                        <i class="fa-regular fa-bell text-lg"></i>
+                        <span class="text-sm">Notificações</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-100 hover:text-slate-900 font-semibold transition-colors">
+                        <i class="fa-regular fa-sliders text-lg"></i>
+                        <span class="text-sm">Preferências</span>
+                    </a>
+                </div>
+
+                <!-- COLUNA DIREITA -->
+                <div class="lg:col-span-3 space-y-6">
+                    
+                    <!-- Box Perfil -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm space-y-6">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900">Informações Pessoais</h3>
+                            <p class="text-xs text-slate-400 mt-0.5">Atualize seus dados pessoais e informações de acesso administrativo.</p>
+                        </div>
+
+                        <!-- Edição de Imagem de Avatar -->
+                        <div class="flex items-center space-x-5">
+                            <div class="w-16 h-16 rounded-full bg-orbix-active flex items-center justify-center text-white font-bold text-2xl shadow-md ring-4 ring-indigo-50">
+                                A
+                            </div>
+                            <div class="space-y-1.5">
+                                <button type="button" class="px-4 py-2 bg-indigo-50 text-orbix-accent text-xs font-bold rounded-lg hover:bg-indigo-100 transition-colors cursor-pointer">
+                                    Alterar foto
+                                </button>
+                                <p class="text-[10px] text-slate-400">JPG ou PNG. Tamanho máximo recomendado de 800KB.</p>
+                            </div>
+                        </div>
+
+                        <form class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <!-- Nome Completo -->
+                            <div>
+                                <label for="nome" class="block text-sm font-semibold text-slate-700 mb-1.5">Nome Completo</label>
+                                <input type="text" id="nome" value="Agata Rodrigues" class="block w-full px-4 py-3 border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-colors text-sm" />
+                            </div>
+
+                            <!-- E-mail -->
+                            <div>
+                                <label for="email" class="block text-sm font-semibold text-slate-700 mb-1.5">Endereço de E-mail</label>
+                                <input type="email" id="email" value="agata.rodrigues@orbix.com.br" class="block w-full px-4 py-3 border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-colors text-sm" />
+                            </div>
+
+                            <!-- Cargo -->
+                            <div>
+                                <label for="cargo" class="block text-sm font-semibold text-slate-700 mb-1.5">Cargo / Permissão</label>
+                                <input type="text" id="cargo" value="Admin" disabled class="block w-full px-4 py-3 border border-slate-200 bg-slate-50 text-slate-400 rounded-lg text-sm select-none" />
+                            </div>
+
+                            <!-- Senha Atual -->
+                            <div>
+                                <label for="senha" class="block text-sm font-semibold text-slate-700 mb-1.5">Senha de Acesso</label>
+                                <input type="password" id="senha" value="••••••••••••" class="block w-full px-4 py-3 border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-colors text-sm" />
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Box Preferências -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm space-y-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900">Preferências do Sistema</h3>
+                            <p class="text-xs text-slate-400 mt-0.5">Customize a forma de interação com a plataforma.</p>
+                        </div>
+
+                        <!-- Toggle Customizado de Aparência -->
+                        <div class="flex items-center justify-between py-3 border-t border-b border-slate-100">
+                            <div>
+                                <p class="text-sm font-bold text-slate-800">Modo Escuro (Mockup)</p>
+                                <p class="text-xs text-slate-400 font-medium">Troca as cores da plataforma para tons noturnos.</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer select-none">
+                                <input type="checkbox" class="sr-only peer" />
+                                <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-orbix-active"></div>
+                            </label>
+                        </div>
+
+                        <!-- Seleção de Idiomas -->
+                        <div class="flex items-center justify-between py-1">
+                            <div>
+                                <p class="text-sm font-bold text-slate-800">Idioma Padrão</p>
+                                <p class="text-xs text-slate-400 font-medium">Define o idioma para e-mails e relatórios.</p>
+                            </div>
+                            <select class="px-3 py-1.5 border border-slate-200 rounded-lg text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 text-xs font-semibold cursor-pointer">
+                                <option value="pt">Português (BR)</option>
+                                <option value="en">English (US)</option>
+                                <option value="es">Español</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Botão de Salvar Alterações Geral -->
+                    <div class="flex items-center justify-end space-x-3">
+                        <a href="index.html" class="px-5 py-3 border border-slate-200 rounded-lg text-slate-700 font-semibold hover:bg-slate-50 transition-colors text-sm text-center min-w-[120px]">
+                            Cancelar
+                        </a>
+                        <button type="submit" class="px-5 py-3 bg-orbix-active text-white font-semibold rounded-lg hover:bg-indigo-700 shadow-md shadow-indigo-500/10 transition-all text-sm min-w-[180px] cursor-pointer">
+                            Salvar Configurações
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+</body>
+</html>

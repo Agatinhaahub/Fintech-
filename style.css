@@ -1,0 +1,103 @@
+/* 
+========================================================================
+   ORBIX - FINTECH SOLUTIONS
+   Estilos customizados e refinamentos visuais
+========================================================================
+*/
+
+/* 1. Importação da Fonte Principal (Inter) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* 2. Configurações Globais */
+body {
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #F8FAFC; /* bg-slate-50 do Tailwind */
+}
+
+/* 3. Personalização da Barra de Rolagem (Premium Scrollbar) */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #CBD5E1; /* Slate-300 */
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94A3B8; /* Slate-400 */
+}
+
+/* 4. Efeitos Visuais e Micro-interações */
+.card-hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.04), 0 8px 16px -6px rgba(0, 0, 0, 0.04);
+}
+
+/* Efeito de brilho nos botões de Ações Rápidas */
+.btn-action-glow {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-action-glow::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -60%;
+    width: 20%;
+    height: 200%;
+    background: rgba(255, 255, 255, 0.15);
+    transform: rotate(30deg);
+    transition: all 0.6s ease;
+}
+
+.btn-action-glow:hover::after {
+    left: 120%;
+}
+
+/* 5. Customização do Gráfico SVG (Animação de Linha) */
+.chart-path {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: drawLine 2s ease-out forwards;
+}
+
+.chart-area {
+    opacity: 0;
+    animation: fadeInArea 1.5s ease-out 1s forwards;
+}
+
+@keyframes drawLine {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes fadeInArea {
+    to {
+        opacity: 0.15;
+    }
+}
+
+/* 6. Estilos de Suporte para Layout Responsivo Sem JavaScript */
+/* Estilização para o checkbox invisível que controla a abertura do menu mobile */
+#sidebar-toggle {
+    display: none;
+}
+
+/* Estilo para focar nos links da barra lateral de forma sutil */
+.sidebar-link {
+    transition: all 0.2s ease-in-out;
+}
